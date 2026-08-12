@@ -1,0 +1,294 @@
+/* ===== VARIABILE CSS =====
+   Definim culorile o singură dată, aici, apoi le refolosim
+   peste tot cu var(--nume). Dacă vrei să schimbi paleta mai
+   târziu, o schimbi într-un singur loc, nu în 20 de locuri. */
+:root {
+    --verde-inchis: #3E5C4F;
+    --verde-salvie: #8FAE94;
+    --roz-pudra: #E8B4B8;
+    --auriu-nisip: #EFCB8C;
+    --crem: #F4F1E8;
+    --crem-card: #FFFDF8;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--crem);
+    min-height: 100vh;
+    padding: 60px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* ===== FORME DECORATIVE DE FUNDAL =====
+   Cercuri mari, neclare (blur), poziționate absolut, în spatele
+   conținutului (z-index negativ). Dau senzația de adâncime fără
+   să distragă atenția - sunt discrete, nu zgomotoase. */
+.fundal-decor {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.forma {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.5;
+}
+
+.forma-1 {
+    width: 320px;
+    height: 320px;
+    background: var(--verde-salvie);
+    top: -80px;
+    left: -100px;
+}
+
+.forma-2 {
+    width: 260px;
+    height: 260px;
+    background: var(--roz-pudra);
+    top: 40%;
+    right: -80px;
+}
+
+.forma-3 {
+    width: 200px;
+    height: 200px;
+    background: var(--auriu-nisip);
+    bottom: -60px;
+    left: 30%;
+}
+
+/* ===== ANTET ===== */
+.antet {
+    text-align: center;
+    margin-bottom: 48px;
+}
+
+.eyebrow {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 0.75rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--verde-salvie);
+    margin-bottom: 8px;
+}
+
+h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    color: var(--verde-inchis);
+    font-size: 2.6rem;
+    margin-bottom: 28px;
+}
+
+/* ===== INELUL DE PROGRES =====
+   Trucul e conic-gradient: în loc de o culoare uniformă, "pictăm"
+   cercul ca pe o plăcintă - o felie colorată (progresul), restul
+   gri deschis. Variabila --procent controlează cât de mare e felia,
+   și o vom modifica din JavaScript la pasul următor. */
+.inel-progres {
+    --procent: 0%;
+    position: relative;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: conic-gradient(
+        var(--auriu-nisip) var(--procent),
+        #E7E2D4 var(--procent)
+    );
+    transition: background 0.6s ease;
+}
+
+/* Cercul alb din interior "taie" mijlocul inelului colorat,
+   ca să rămână doar o bandă subțire vizibilă, nu un disc plin.
+   top/left: 12px = (120px - 96px) / 2, exact ca să-l centreze.
+   z-index: 0 îl ține SUB text, ca procentul să rămână vizibil. */
+.inel-progres::before {
+    content: "";
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    width: 96px;
+    height: 96px;
+    background: var(--crem);
+    border-radius: 50%;
+    z-index: 0;
+}
+
+.inel-procent {
+    position: relative;
+    z-index: 1;
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 1.3rem;
+    color: var(--verde-inchis);
+}
+
+.inel-legenda {
+    margin-top: 10px;
+    font-size: 0.85rem;
+    color: #8A9B8C;
+}
+
+.buton-resetare {
+    margin-top: 20px;
+    background: transparent;
+    color: var(--verde-salvie);
+    border: 1.5px solid var(--verde-salvie);
+    border-radius: 12px;
+    padding: 8px 16px;
+    font-size: 0.8rem;
+}
+
+.buton-resetare:hover {
+    background: var(--verde-salvie);
+    color: white;
+}
+
+.subsol {
+    margin-top: 56px;
+    text-align: center;
+    font-size: 0.8rem;
+    color: #A6B5A8;
+}
+
+/* ===== GRID DE CARDURI =====
+   CSS Grid: un sistem pentru layout-uri pe rânduri ȘI coloane
+   (Flexbox, folosit înainte, e mai bun pentru o singură direcție).
+   auto-fit + minmax = "pune câte carduri încap pe rând, fiecare
+   de minim 220px, și distribuie spațiul rămas egal" - asta face
+   grid-ul responsive automat, fără media queries. */
+.grid-plante {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 24px;
+    max-width: 800px;
+    width: 100%;
+}
+
+.planta-card {
+    background: var(--crem-card);
+    border-radius: 24px;
+    padding: 28px 24px;
+    box-shadow: 0 10px 30px rgba(62, 92, 79, 0.1);
+    text-align: center;
+    position: relative;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.planta-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 36px rgba(62, 92, 79, 0.16);
+}
+
+/* Eticheta mică, tip "categorie", în colțul cardului */
+.planta-eticheta {
+    position: absolute;
+    top: 18px;
+    left: 24px;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--roz-pudra);
+}
+
+.planta-card h2 {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    color: var(--verde-inchis);
+    font-size: 1.15rem;
+    margin-top: 24px;
+    margin-bottom: 18px;
+}
+
+.planta-vizual {
+    font-size: 3.8rem;
+    margin-bottom: 14px;
+    animation: leganare 3s ease-in-out infinite;
+}
+
+@keyframes leganare {
+    0%   { transform: rotate(0deg); }
+    50%  { transform: rotate(4deg); }
+    100% { transform: rotate(0deg); }
+}
+
+.planta-stadiu {
+    color: #8A9B8C;
+    font-size: 0.85rem;
+    margin-bottom: 18px;
+}
+
+button {
+    background: var(--verde-salvie);
+    color: white;
+    border: none;
+    border-radius: 14px;
+    padding: 11px 22px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.15s ease;
+}
+
+button:hover {
+    background: var(--verde-inchis);
+    transform: scale(1.04);
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+/* buton dezactivat (planta e deja înflorită azi) -
+   îl facem vizual "liniștit", nu mai pare apăsabil */
+button:disabled {
+    background: var(--roz-pudra);
+    cursor: default;
+    transform: none;
+}
+
+/* ===== SCLIPICI / FLUTURI =====
+   Elemente create dinamic din JavaScript. Pornesc jos, cresc
+   ușor, plutesc în sus și dispar treptat (opacity 1 -> 0). */
+.sclipici {
+    position: absolute;
+    bottom: 60px;
+    font-size: 1.4rem;
+    pointer-events: none;
+    animation: pluteste-sus 1.5s ease-out forwards;
+}
+
+@keyframes pluteste-sus {
+    0% {
+        transform: translateY(0) scale(0.6);
+        opacity: 0;
+    }
+    20% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-90px) scale(1.1);
+        opacity: 0;
+    }
+}
